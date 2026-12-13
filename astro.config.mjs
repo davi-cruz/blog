@@ -8,15 +8,19 @@ import rehypeKatex from 'rehype-katex';
 import { loadEnv } from 'vite';
 
 const env = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
-const alphadaviTarget = process.env.ALPHADAVI;
+const alphadaviTarget = process.env.ALPHADAVI || env.ALPHADAVI;
+const cfTarget = process.env.CF_RECORDS || env.CF_RECORDS;
+
+const redirects = {
+  ...(alphadaviTarget ? { '/plan-alpha': alphadaviTarget } : {}),
+  ...(cfTarget ? { '/cf-records': cfTarget } : {}),
+};
 
 export default defineConfig({
   site: process.env.SITE_URL || env.SITE_URL || 'https://davicruz.com',
   base: '/',
   output: 'static',
-  redirects: {
-    '/alphadavi': alphadaviTarget,
-  },
+  redirects,
   i18n: {
     defaultLocale: 'pt-br',
     locales: ['pt-br', 'en', 'es'],

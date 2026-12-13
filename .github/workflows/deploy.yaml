@@ -24,6 +24,7 @@ jobs:
         uses: withastro/action@v6
         env:
           ALPHADAVI: ${{ vars.ALPHADAVI }}
+          CF_RECORDS: ${{ vars.CF_RECORDS }}
 
   deploy:
     needs: build
